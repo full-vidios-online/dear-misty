@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আমি সত্যিই দুঃখিত 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #FCF4EA;
+    --plum: #3D2B3D;
+    --rose: #E39AA6;
+    --rose-deep: #C06678;
+    --rose-deeper: #9C4A5C;
+    --gold: #D9B27C;
+    --sage: #92A17C;
+    --ink: #4A3B42;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; min-height:100%;
+    font-family:'Hind Siliguri', sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    position:relative;
+    background: #EFDCC8;
+  }
+
+  .sky{
+    position:fixed; inset:0; z-index:0;
+    background: linear-gradient(135deg, #F8E9DA, #F3D9C4 35%, #ECC7B0 65%, #E6B9AE 100%);
+    background-size:220% 220%;
+    animation: auroraShift 16s ease-in-out infinite;
+  }
+  @keyframes auroraShift{
+    0%,100%{ background-position:0% 30%; }
+    50%{ background-position:100% 70%; }
+  }
+
+  .sparkle{
+    position:fixed; z-index:1; pointer-events:none;
+    color:var(--gold); opacity:0;
+    animation: twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0; transform:scale(.5) rotate(0deg); }
+    50%{ opacity:.85; transform:scale(1) rotate(90deg); }
+  }
+
+  .petal{
+    position:fixed; top:-40px; z-index:1; pointer-events:none;
+    opacity:0.9; will-change:transform;
+    animation: fall linear infinite;
+  }
+  @keyframes fall{
+    0%{ transform: translateY(-5vh) translateX(0) rotate(0deg); }
+    100%{ transform: translateY(108vh) translateX(var(--drift,40px)) rotate(360deg); }
+  }
+
+  .heart-drift{
+    position:fixed; bottom:-40px; z-index:1; pointer-events:none;
+    color: rgba(192,102,120,0.55); will-change:transform;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) scale(.8); opacity:0; }
+    10%{ opacity:.8; }
+    90%{ opacity:.6; }
+    100%{ transform: translateY(-108vh) translateX(var(--driftx,30px)) scale(1.1); opacity:0; }
+  }
+
+  .stage{
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:6vh 5vw;
+    position:relative; z-index:2;
+  }
+
+  /* ===== Envelope ===== */
+  .envelope-wrap{
+    display:flex; flex-direction:column; align-items:center; gap:22px;
+    animation: riseIn 1.1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes riseIn{
+    from{ opacity:0; transform: translateY(28px) scale(.97); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .arrow-cue{
+    font-size:1.6rem; color:var(--rose-deeper);
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-10px); }
+  }
+  .envelope.open ~ .arrow-cue, .envelope.open ~ .hint{ display:none; }
+
+  .glow-ring{
+    position:absolute; inset:-18px;
+    border-radius:14px;
+    box-shadow: 0 0 0 0 rgba(217,178,124,0.55);
+    animation: ringPulse 2.2s ease-out infinite;
+    pointer-events:none;
+  }
+  @keyframes ringPulse{
+    0%{ box-shadow: 0 0 0 0 rgba(217,178,124,0.5); }
+    70%{ box-shadow: 0 0 0 18px rgba(217,178,124,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(217,178,124,0); }
+  }
+  .envelope.open + .glow-ring, .envelope.open ~ .glow-ring{ display:none; }
+
+  .envelope-holder{ position:relative; }
+
+  .envelope{
+    --w: 320px; --h: 210px;
+    width:var(--w); height:var(--h);
+    position:relative;
+    cursor:pointer;
+    filter: drop-shadow(0 20px 34px rgba(90,50,40,0.28));
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .envelope:hover{ transform: translateY(-6px) scale(1.015); }
+  .envelope:active{ transform: translateY(-2px) scale(.99); }
+  .envelope-body{
+    position:absolute; inset:0;
+    background: linear-gradient(160deg, #FFFBF4, #F3DDBE);
+    border-radius:8px;
+    border:1px solid #E7C79E;
+  }
+  .envelope-shadow-fold{
+    position:absolute; left:0; right:0; bottom:0; height:60%;
+    background: linear-gradient(150deg, transparent 49%, rgba(192,102,120,0.14) 50%),
+                linear-gradient(210deg, transparent 49%, rgba(192,102,120,0.14) 50%);
+    border-radius:0 0 8px 8px;
+  }
+  .flap{
+    position:absolute; top:0; left:0; width:100%; height:58%;
+    background: linear-gradient(160deg, #FBEBD4, #EFCA9E);
+    clip-path: polygon(0 0, 100% 0, 50% 88%);
+    transform-origin: top center;
+    border-radius:8px 8px 0 0;
+    transition: transform 1s cubic-bezier(.6,.05,.2,1);
+    z-index:5;
+    box-shadow: 0 1px 0 rgba(192,102,120,0.18) inset;
+  }
+  .envelope.open .flap{
+    transform: rotateX(178deg);
+    z-index:1;
+  }
+  .seal{
+    position:absolute; top:38%; left:50%; transform:translate(-50%,-50%);
+    width:56px; height:56px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--rose), var(--rose-deeper) 75%);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff8f2; font-size:24px; z-index:6;
+    box-shadow: 0 4px 10px rgba(120,40,50,.4);
+    transition: transform .5s ease, opacity .4s ease;
+    animation: sealBeat 1.8s ease-in-out infinite;
+  }
+  @keyframes sealBeat{
+    0%,100%{ transform:translate(-50%,-50%) scale(1); }
+    50%{ transform:translate(-50%,-50%) scale(1.08); }
+  }
+  .envelope.open .seal{ transform:translate(-50%,-50%) scale(0); opacity:0; animation:none; }
+
+  .letter-peek{
+    left:6%; right:6%; bottom:6%; top:14%;
+    background: var(--paper);
+    border-radius:5px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+    transform: translateY(96%);
+    transition: transform .8s cubic-bezier(.2,.8,.2,1) .15s;
+    z-index:3;
+  }
+  .envelope.open .letter-peek{ transform: translateY(6%); }
+
+  .hint{
+    font-family:'Caveat', cursive;
+    font-size:1.55rem; color:var(--rose-deeper);
+    font-weight:600;
+    text-align:center;
+  }
+
+  /* ===== Letter Modal ===== */
+  .letter-modal{
+    position:fixed; inset:0; z-index:10;
+    display:flex; align-items:center; justify-content:center;
+    padding:4vh 4vw;
+    background: rgba(61,43,61,0.4);
+    backdrop-filter: blur(4px);
+    opacity:0; pointer-events:none;
+    transition: opacity .5s ease;
+  }
+  .letter-modal.show{ opacity:1; pointer-events:all; }
+
+  .letter-card{
+    width:min(600px, 94vw);
+    max-height:90vh;
+    overflow-y:auto;
+    background: var(--paper);
+    border-radius:10px;
+    padding:46px 42px 38px;
+    box-shadow: 0 30px 70px rgba(40,20,25,0.4);
+    position:relative;
+    transform: translateY(40px) scale(.94);
+    opacity:0;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s ease;
+    border:1px solid #EFDCC0;
+  }
+  .letter-modal.show .letter-card{ transform: translateY(0) scale(1); opacity:1; }
+
+  .corner{
+    position:absolute; width:34px; height:34px; opacity:.5; color:var(--gold);
+    font-size:28px; line-height:1;
+  }
+  .corner.tl{ top:10px; left:14px; transform:rotate(0deg); }
+  .corner.br{ bottom:10px; right:14px; transform:rotate(180deg); }
+
+  .close-btn{
+    position:absolute; top:14px; right:16px;
+    width:34px; height:34px; border-radius:50%;
+    border:none; background:rgba(192,102,120,0.12);
+    color:var(--rose-deeper); font-size:18px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .close-btn:hover{ background:rgba(192,102,120,0.24); transform:scale(1.06); }
+
+  .letter-eyebrow{
+    font-family:'Caveat', cursive; font-size:1.4rem;
+    color:var(--sage); letter-spacing:.5px; margin:0 0 4px;
+  }
+  .letter-title{
+    font-family:'Playfair Display', serif; font-style:italic; font-weight:700;
+    font-size:2.3rem; color:var(--plum); margin:0 0 22px; line-height:1.3;
+  }
+  .letter-body p{
+    font-size:1.1rem; line-height:2.05; margin:0 0 16px; color:var(--ink);
+  }
+  .letter-body .em{ color:var(--rose-deeper); font-weight:600; }
+
+  .promise-box{
+    margin:26px 0 8px;
+    padding:20px 22px;
+    background: rgba(146,161,124,0.1);
+    border-left:3px solid var(--sage);
+    border-radius:6px;
+  }
+  .promise-box .p-title{
+    font-family:'Caveat', cursive; font-size:1.4rem; color:var(--sage);
+    margin:0 0 10px; font-weight:700;
+  }
+  .promise-item{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:1.02rem; line-height:1.7; margin-bottom:9px;
+    opacity:0; transform:translateX(-8px);
+    animation: promiseIn .5s ease forwards;
+  }
+  .promise-item span.chk{ color:var(--sage); font-weight:700; margin-top:2px; }
+  @keyframes promiseIn{ to{ opacity:1; transform:translateX(0); } }
+
+  .signature{
+    margin-top:28px; font-family:'Caveat', cursive; font-size:2rem;
+    color:var(--plum);
+  }
+
+  .heart-row{
+    display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Hind Siliguri', sans-serif; font-weight:600; font-size:1rem;
+    padding:14px 28px; border-radius:999px; border:none; cursor:pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--rose), var(--rose-deeper));
+    color:#fff8f2; box-shadow: 0 10px 20px rgba(192,102,120,0.4);
+  }
+  .btn-primary:hover{ transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 26px rgba(192,102,120,0.5); }
+  .btn-ghost{
+    background:transparent; color:var(--plum); border:1.5px solid rgba(61,43,61,0.25);
+  }
+  .btn-ghost:hover{ background: rgba(61,43,61,0.06); }
+
+  .thanks-screen{
+    display:none; text-align:center; padding-top:6px;
+  }
+  .thanks-screen.show{ display:block; animation: riseIn .6s ease both; }
+  .thanks-heart{
+    font-size:3.4rem; margin-bottom:8px;
+    animation: sealBeat 1.4s ease-in-out infinite;
+    display:inline-block;
+  }
+  .thanks-screen .big{
+    font-family:'Playfair Display', serif; font-style:italic; font-weight:700; font-size:1.9rem;
+    color:var(--rose-deeper); margin-bottom:12px;
+  }
+  .thanks-screen .sub{ line-height:1.9; font-size:1.06rem; }
+
+  .burst-heart{
+    position:fixed; font-size:24px; z-index:20; pointer-events:none;
+    animation: burst 1.5s ease-out forwards;
+  }
+  @keyframes burst{
+    0%{ transform: translate(0,0) scale(0.6) rotate(0deg); opacity:1; }
+    100%{ transform: translate(var(--bx), var(--by)) scale(1.3) rotate(180deg); opacity:0; }
+  }
+
+  @media (max-width:480px){
+    .envelope{ --w:260px; --h:172px; }
+    .letter-title{ font-size:1.8rem; }
+    .letter-card{ padding:34px 24px 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sky"></div>
+<div id="petals"></div>
+<div id="hearts"></div>
+<div id="sparkles"></div>
+
+<div class="stage">
+  <div class="envelope-wrap">
+    <div class="envelope-holder">
+      <div class="glow-ring"></div>
+      <div class="envelope" id="envelope" role="button" aria-label="খাম খুলতে ক্লিক করো" tabindex="0">
+        <div class="envelope-body"></div>
+        <div class="envelope-shadow-fold"></div>
+        <div class="letter-peek"></div>
+        <div class="flap" id="flap"></div>
+        <div class="seal">❤</div>
+      </div>
+    </div>
+    <div class="arrow-cue">👆</div>
+    <div class="hint">খামটার উপর ক্লিক করো, প্রিয়তমা</div>
+  </div>
+</div>
+
+<div class="letter-modal" id="modal">
+  <div class="letter-card">
+    <div class="corner tl">❀</div>
+    <div class="corner br">❀</div>
+    <button class="close-btn" id="closeBtn" aria-label="বন্ধ করো">✕</button>
+
+    <div id="formPart">
+      <p class="letter-eyebrow">তোমার জন্য, শুধু তোমার জন্য</p>
+      <h1 class="letter-title">আমি সত্যিই দুঃখিত, প্রিয়তমা</h1>
+      <div class="letter-body">
+        <p>জানি, আমি ভুল করেছি। আর তুমি যতটা কষ্ট পেয়েছো, সেটা হয়তো কোনো কথাতেই পুরোপুরি মিটবে না। তবুও আজ আমি সাহস করে বলছি — <span class="em">আমি সত্যিই লজ্জিত, আর তোমাকে হারানোর কথা ভাবলেই বুকের ভেতরটা কেঁপে ওঠে।</span></p>
+        <p>তুমি শুধু আমার প্রিয় মানুষ না, তুমি আমার প্রতিদিনের শান্তি, আমার সবচেয়ে নিরাপদ জায়গা। তোমার হাসি আমার দিনটাকে সুন্দর করে দেয়, আর তোমার মন খারাপ দেখলে আমার নিজেরও দম বন্ধ হয়ে আসে। আজ তোমাকে কষ্ট দেওয়ার জন্য আমি নিজের উপরেই রাগ করছি।</p>
+        <p>আমি জানি "সরি" বলাটা সহজ, কিন্তু সেটাকে সত্যি প্রমাণ করাটাই আসল কাজ। তাই শুধু ক্ষমা চাইছি না, নিজেকে বদলানোর প্রতিশ্রুতিও দিচ্ছি —</p>
+      </div>
+
+      <div class="promise-box">
+        <p class="p-title">আমার প্রতিশ্রুতি</p>
+        <div class="promise-item" style="animation-delay:.1s"><span class="chk">✓</span> তোমার কথা মন দিয়ে শুনবো, বোঝার চেষ্টা করবো, তর্ক করার আগে।</div>
+        <div class="promise-item" style="animation-delay:.3s"><span class="chk">✓</span> যা ভুল করেছি, সেটা আবার হতে দেব না, সচেতনভাবে চেষ্টা করবো।</div>
+        <div class="promise-item" style="animation-delay:.5s"><span class="chk">✓</span> তোমার মন খারাপ হলে পালিয়ে না গিয়ে, পাশে থেকে ঠিক করার চেষ্টা করবো।</div>
+        <div class="promise-item" style="animation-delay:.7s"><span class="chk">✓</span> তোমাকে ভালোবাসি, এটা শুধু কথায় না, কাজেও দেখাবো।</div>
+      </div>
+
+      <div class="letter-body">
+        <p style="margin-top:20px;">তুমি যদি একটু সময় নাও, আমি অপেক্ষা করবো। যদি এখনই ক্ষমা করে দাও, আমি কথা দিচ্ছি সেই বিশ্বাসটা রাখবো। তুমি ছাড়া আমার এই গল্পটা অসম্পূর্ণ, প্রিয়তমা।</p>
+      </div>
+      
+
+      <div class="heart-row">
+        <button class="btn btn-primary" id="forgiveBtn">আমি মাফ করে দিলাম 💗</button>
+        <button class="btn btn-ghost" id="thinkBtn">একটু সময় লাগবে</button>
+      </div>
+    </div>
+
+    <div class="thanks-screen" id="thanksScreen">
+      <div class="thanks-heart" id="thanksHeart">💗</div>
+      <div class="big" id="thanksMsg">ধন্যবাদ, প্রিয়তমা 🌸</div>
+      <p class="sub" id="thanksSub">তোমার এই বিশ্বাসটা আমার কাছে সবচেয়ে দামি জিনিস। আমি প্রতিশ্রুতি দিচ্ছি, আবার এমন কষ্ট দেব না। ভালোবাসি তোমাকে, অনেক অনেক বেশি।</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // floating petals
+  const petalContainer = document.getElementById('petals');
+  const petalChars = ['🌸','🌷','💮','🌺','🌼'];
+  const petalCount = window.innerWidth < 500 ? 12 : 20;
+  for(let i=0;i<petalCount;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.textContent = petalChars[Math.floor(Math.random()*petalChars.length)];
+    const size = 14 + Math.random()*17;
+    p.style.fontSize = size+'px';
+    p.style.left = Math.random()*100+'vw';
+    p.style.setProperty('--drift', (Math.random()*150-75)+'px');
+    const dur = 9 + Math.random()*10;
+    p.style.animationDuration = dur+'s';
+    p.style.animationDelay = (-Math.random()*dur)+'s';
+    petalContainer.appendChild(p);
+  }
+
+  // floating hearts (ambient, rising)
+  const heartContainer = document.getElementById('hearts');
+  const heartChars = ['❤','💗','💕'];
+  const heartCount = window.innerWidth < 500 ? 8 : 14;
+  for(let i=0;i<heartCount;i++){
+    const h = document.createElement('div');
+    h.className='heart-drift';
+    h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    const size = 12 + Math.random()*14;
+    h.style.fontSize = size+'px';
+    h.style.left = Math.random()*100+'vw';
+    h.style.setProperty('--driftx', (Math.random()*100-50)+'px');
+    const dur = 10 + Math.random()*10;
+    h.style.animationDuration = dur+'s';
+    h.style.animationDelay = (-Math.random()*dur)+'s';
+    heartContainer.appendChild(h);
+  }
+
+  // twinkling sparkles
+  const sparkleContainer = document.getElementById('sparkles');
+  for(let i=0;i<16;i++){
+    const s = document.createElement('div');
+    s.className='sparkle';
+    s.textContent = '✦';
+    s.style.left = Math.random()*100+'vw';
+    s.style.top = Math.random()*100+'vh';
+    s.style.fontSize = (10+Math.random()*10)+'px';
+    s.style.animationDelay = (Math.random()*3.5)+'s';
+    s.style.animationDuration = (2.5+Math.random()*2)+'s';
+    sparkleContainer.appendChild(s);
+  }
+
+  const envelope = document.getElementById('envelope');
+  const modal = document.getElementById('modal');
+  const closeBtn = document.getElementById('closeBtn');
+
+  function openLetter(){
+    if(envelope.classList.contains('open')) return;
+    envelope.classList.add('open');
+    setTimeout(()=>{ modal.classList.add('show'); }, 550);
+  }
+  envelope.addEventListener('click', openLetter);
+  envelope.addEventListener('keypress', (e)=>{ if(e.key==='Enter' || e.key===' ') openLetter(); });
+
+  closeBtn.addEventListener('click', ()=> modal.classList.remove('show'));
+  modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('show'); });
+
+  const forgiveBtn = document.getElementById('forgiveBtn');
+  const thinkBtn = document.getElementById('thinkBtn');
+  const formPart = document.getElementById('formPart');
+  const thanksScreen = document.getElementById('thanksScreen');
+  const thanksHeart = document.getElementById('thanksHeart');
+  const thanksMsg = document.getElementById('thanksMsg');
+  const thanksSub = document.getElementById('thanksSub');
+
+  function heartBurst(x,y){
+    for(let i=0;i<18;i++){
+      const h = document.createElement('div');
+      h.className='burst-heart';
+      h.textContent = ['❤','💗','🌸','✨','💮'][Math.floor(Math.random()*5)];
+      h.style.left = x+'px';
+      h.style.top = y+'px';
+      const angle = Math.random()*Math.PI*2;
+      const dist = 70+Math.random()*140;
+      h.style.setProperty('--bx', Math.cos(angle)*dist+'px');
+      h.style.setProperty('--by', Math.sin(angle)*dist+'px');
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 1600);
+    }
+  }
+
+  forgiveBtn.addEventListener('click', (e)=>{
+    heartBurst(e.clientX, e.clientY);
+    formPart.style.display='none';
+    thanksHeart.textContent = '💗';
+    thanksMsg.textContent = 'ধন্যবাদ, প্রিয়তমা 🌸';
+    thanksSub.textContent = 'তোমার এই বিশ্বাসটা আমার কাছে সবচেয়ে দামি জিনিস। আমি প্রতিশ্রুতি দিচ্ছি, আবার এমন কষ্ট দেব না। ভালোবাসি তোমাকে, অনেক অনেক বেশি।';
+    thanksScreen.classList.add('show');
+  });
+
+  thinkBtn.addEventListener('click', ()=>{
+    formPart.style.display='none';
+    thanksHeart.textContent = '🌙';
+    thanksMsg.textContent = 'ঠিক আছে, আমি অপেক্ষা করবো';
+    thanksSub.textContent = 'তোমার সময় নাও, প্রিয়তমা। তাড়াহুড়ো নেই। আমি এখানেই আছি, তোমার পাশে থাকার জন্য প্রস্তুত, যতদিন লাগে।';
+    thanksScreen.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
